@@ -2,7 +2,7 @@
 let
   imagesJSON = lib.importJSON ./images.json;
   fetchImage = image: pkgs.fetchurl {
-    inherit (image) hash;
+    sha256 = image.hash;
     url = image.url;
   };
   images = lib.mapAttrs (k: v: fetchImage v) (imagesJSON.${system} or {});
